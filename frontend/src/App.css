@@ -13,12 +13,13 @@ p {
   height: 100%;
   flex-wrap: nowrap;
   gap: 12px;
-  max-width: 800px;
+  max-width: 600px;
   width: 100%;
   margin: 0 auto;
 }
 
-h1, h2 {
+h1,
+h2 {
   text-align: center;
 }
 
@@ -31,11 +32,11 @@ h2 {
   border-radius: 4px;
   gap: 24px;
   display: flex;
-  width: calc(100% - 8em);
+  width: calc(100% - 2em);
   flex-direction: row;
   flex: 1;
   box-sizing: border-box;
-  margin: 0 4em;
+  margin: 0 1em;
   align-items: center;
 }
 
