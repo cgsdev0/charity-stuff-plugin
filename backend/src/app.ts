@@ -7,91 +7,91 @@ import { EventEmitter } from "events";
 import "dotenv/config";
 import users from "../users.json" with { type: "json" };
 
-class UpdateEmitter extends EventEmitter {}
+// class UpdateEmitter extends EventEmitter {}
 
-const updateEmitter = new UpdateEmitter();
+// const updateEmitter = new UpdateEmitter();
 
 const fastify = Fastify({
   logger: true,
 });
 
-await fastify.register(websocket);
+// await fastify.register(websocket);
 
-fastify.get("/ws", { websocket: true }, function wsHandler(socket, req) {
-  const onUpdate = (update: string) => {
-    socket.send(update);
-  };
-  socket.send(JSON.stringify(objectives));
-  socket.send(JSON.stringify(players));
-  socket.send(JSON.stringify(db));
-  socket.send(twitchJson);
-  updateEmitter.on("update", onUpdate);
+// fastify.get("/ws", { websocket: true }, function wsHandler(socket, req) {
+//   const onUpdate = (update: string) => {
+//     socket.send(update);
+//   };
+//   socket.send(JSON.stringify(objectives));
+//   socket.send(JSON.stringify(players));
+//   socket.send(JSON.stringify(db));
+//   socket.send(twitchJson);
+//   updateEmitter.on("update", onUpdate);
 
-  socket.on("close", () => {
-    updateEmitter.off("update", onUpdate);
-  });
-});
+//   socket.on("close", () => {
+//     updateEmitter.off("update", onUpdate);
+//   });
+// });
+//
+fastify.get('/streams', async (request, reply) => {
+  return twitchJson;
+})
 
-let db: any = {};
-let objectives: any = {};
-let players: any = {};
+// const rootDir = process.env.ROOT_DIR || "/home/sarah/minecraft-plugins/charity-stuff-plugin/run";
+// const dataSource = `${rootDir}/plugins/charity-stuff-plugin/data.yml`;
+// const objectiveSource = `${rootDir}/plugins/charity-stuff-plugin/objectives.yml`;
+// const playerSource = `${rootDir}/usercache.json`;
 
-const rootDir = process.env.ROOT_DIR || "/home/sarah/minecraft-plugins/charity-stuff-plugin/run";
-const dataSource = `${rootDir}/plugins/charity-stuff-plugin/data.yml`;
-const objectiveSource = `${rootDir}/plugins/charity-stuff-plugin/objectives.yml`;
-const playerSource = `${rootDir}/usercache.json`;
+// let oldPlayers = "";
+// const updatePlayers = () => {
+//   readFile(playerSource, (err, data) => {
+//     if (!err) {
+//       const p = JSON.parse(data.toString());
+//       players = { type: "players", data: p.map(({ expiresOn, ...rest }) => rest) };
+//       const newPlayers = JSON.stringify(players);
+//       // length is a perfectly acceptable checksum in many cultures
+//       if (oldPlayers.length !== newPlayers.length) {
+//         updateEmitter.emit("update", newPlayers);
+//         oldPlayers = newPlayers;
+//       }
+//     } else {
+//       console.error(err);
+//     }
+//   });
+// };
 
-let oldPlayers = "";
-const updatePlayers = () => {
-  readFile(playerSource, (err, data) => {
-    if (!err) {
-      const p = JSON.parse(data.toString());
-      players = { type: "players", data: p.map(({ expiresOn, ...rest }) => rest) };
-      const newPlayers = JSON.stringify(players);
-      // length is a perfectly acceptable checksum in many cultures
-      if (oldPlayers.length !== newPlayers.length) {
-        updateEmitter.emit("update", newPlayers);
-        oldPlayers = newPlayers;
-      }
-    } else {
-      console.error(err);
-    }
-  });
-};
+// const updateData = () => {
+//   readFile(dataSource, (err, data) => {
+//     if (!err) {
+//       const parsed = parse(data.toString());
+//       db = { type: "teams", data: parsed.teams.map(({ ["=="]: _, ...rest }) => rest) };
+//       updateEmitter.emit("update", JSON.stringify(db));
+//     } else {
+//       console.error(err);
+//     }
+//   });
+// };
 
-const updateData = () => {
-  readFile(dataSource, (err, data) => {
-    if (!err) {
-      const parsed = parse(data.toString());
-      db = { type: "teams", data: parsed.teams.map(({ ["=="]: _, ...rest }) => rest) };
-      updateEmitter.emit("update", JSON.stringify(db));
-    } else {
-      console.error(err);
-    }
-  });
-};
+// const updateObjectives = () => {
+//   readFile(objectiveSource, (err, data) => {
+//     if (!err) {
+//       const parsed = parse(data.toString());
+//       objectives = { type: "objectives", data: parsed.objectives };
+//       updateEmitter.emit("update", JSON.stringify(objectives));
+//     } else {
+//       console.error(err);
+//     }
+//   });
+// };
 
-const updateObjectives = () => {
-  readFile(objectiveSource, (err, data) => {
-    if (!err) {
-      const parsed = parse(data.toString());
-      objectives = { type: "objectives", data: parsed.objectives };
-      updateEmitter.emit("update", JSON.stringify(objectives));
-    } else {
-      console.error(err);
-    }
-  });
-};
-
-const connectSource = (source: string, update: any) => {
-  update();
-  let throttled = throttle(1000, update, { noLeading: true });
-  watch(source, (_, filename) => {
-    if (filename) {
-      throttled();
-    }
-  });
-};
+// const connectSource = (source: string, update: any) => {
+//   update();
+//   let throttled = throttle(1000, update, { noLeading: true });
+//   watch(source, (_, filename) => {
+//     if (filename) {
+//       throttled();
+//     }
+//   });
+// };
 
 let twitch_token: string | undefined;
 const refreshTokens = async () => {
@@ -179,9 +179,9 @@ async function twitchLoop() {
 
 twitchLoop();
 
-connectSource(dataSource, updateData);
-connectSource(playerSource, updatePlayers);
-connectSource(objectiveSource, updateObjectives);
+// connectSource(dataSource, updateData);
+// connectSource(playerSource, updatePlayers);
+// connectSource(objectiveSource, updateObjectives);
 
 try {
   await fastify.listen({ port: 3009 });
