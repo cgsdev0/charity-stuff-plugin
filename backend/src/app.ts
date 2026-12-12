@@ -134,23 +134,23 @@ const queryTwitch = async (retry_count = 3) => {
   Object.keys(twitchCache).forEach((key) => {
     twitchCache[key].live = false;
   });
-  const live = data.data.map(({ user_id }) => user_id);
+  const live = data.data.map(({ user_login }) => user_login);
   const uncached = users.filter((user: string) => !twitchCache.hasOwnProperty(user));
   const cached = users.filter((user: string) => twitchCache.hasOwnProperty(user));
   cached.forEach((key: string) => {
     twitchCache[key].live = true;
   });
   if (uncached.length) {
-    const userStr2 = uncached.map((user: string) => `user_login=${user}`).join("&");
+    const userStr2 = uncached.map((user: string) => `login=${user}`).join("&");
     const resp2 = await fetch(`https://api.twitch.tv/helix/users?${userStr2}`, { headers: { Authorization: `Bearer ${twitch_token}`, "Client-Id": id } });
     const results = await resp2.json();
     results.data.forEach((result: any) => {
-      twitchCache[result.id] = {
+      twitchCache[result.login] = {
         user_id: result.id,
         user_login: result.login,
         display_name: result.display_name,
         profile_image_url: result.profile_image_url,
-        live: true,
+        live: live.includes(user_login),
       };
     });
   }
