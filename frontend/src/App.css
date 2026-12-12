@@ -1,0 +1,44 @@
+.row img {
+  max-width: 4em;
+  max-height: 4em;
+}
+p {
+  width: 100%;
+  text-align: center;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-wrap: nowrap;
+  gap: 12px;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+h2 {
+  margin-top: 2em;
+}
+
+.row {
+  border: 1px solid gray;
+  border-radius: 4px;
+  gap: 24px;
+  display: flex;
+  width: calc(100% - 8em);
+  flex-direction: row;
+  flex: 1;
+  box-sizing: border-box;
+  margin: 0 4em;
+  align-items: center;
+}
+
+.offline img {
+  filter: grayscale(100%);
+}
