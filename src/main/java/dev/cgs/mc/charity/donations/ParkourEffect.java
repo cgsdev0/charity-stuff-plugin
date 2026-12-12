@@ -1,5 +1,8 @@
 package dev.cgs.mc.charity.donations;
 
+import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import dev.cgs.mc.charity.CharityMain;
 import dev.cgs.mc.charity.donations.DonationEffect.Tier;
 import dev.cgs.mc.charity.teams.Team;
@@ -30,7 +33,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.util.Vector;
 
-@DonationEffect.Meta(key = "parkour", name = "Mandatory Parkour", tier = Tier.TIER_3)
+@DonationEffect.Meta(key = "parkour", name = "Mandatory Parkour", tier = Tier.TIER_3, mutex="parkour")
 public class ParkourEffect extends DonationEffect implements Listener {
   public boolean active = false;
 
@@ -63,7 +66,7 @@ public class ParkourEffect extends DonationEffect implements Listener {
   }
 
   private static final String TEAM_NAME = "no_collide_team";
-  
+
     private void disableCollision(Player player) {
       Scoreboard scoreboard = Bukkit.getScoreboardManager().getMainScoreboard();
       org.bukkit.scoreboard.Team team = scoreboard.getTeam(TEAM_NAME);
@@ -140,6 +143,18 @@ public class ParkourEffect extends DonationEffect implements Listener {
     }
   }
 
+  public void giveCustomJumpPotion(Player player) {
+    ItemStack potion = new ItemStack(Material.POTION);
+    PotionMeta meta = (PotionMeta) potion.getItemMeta();
+    meta.addCustomEffect(new PotionEffect(PotionEffectType.JUMP_BOOST, 12000, 4), true);
+
+    meta.displayName(net.kyori.adventure.text.Component.text("Super Jump"));
+    meta.setColor(org.bukkit.Color.LIME);
+
+    potion.setItemMeta(meta);
+    player.give(potion);
+  }
+
   @EventHandler
   public void onPressure(PlayerInteractEvent ev) {
     if (!active)
@@ -155,12 +170,12 @@ public class ParkourEffect extends DonationEffect implements Listener {
           Sound.sound(Key.key("ui.toast.challenge_complete"), Sound.Source.MASTER, 1.0f, 1.0f));
       Team team = Teams.get().fromPlayer(winner);
       if (team != null) {
-        team.award(50, winner, "Parkour Challenge");
+        // team.award(50, winner, "Parkour Challenge");
         team.showTitle(Title.title(Component.text("Parkour Completed").color(NamedTextColor.GREEN),
             Component.text(winner.getName() + " has won the race!")));
-        team.opposite().showTitle(
-            Title.title(Component.text("Parkour Failed").color(NamedTextColor.RED),
-                Component.text(winner.getName() + " has won the race!")));
+        // team.opposite().showTitle(
+        //     Title.title(Component.text("Parkour Failed").color(NamedTextColor.RED),
+        //         Component.text(winner.getName() + " has won the race!")));
       }
       new ArrayList<>(invs.keySet()).forEach(key -> {
         Player p = Bukkit.getPlayer(key);
@@ -172,6 +187,7 @@ public class ParkourEffect extends DonationEffect implements Listener {
         }
         restore(p);
       });
+      giveCustomJumpPotion(winner);
       unlock();
     }
     if (ev.getClickedBlock().getType() == Material.HEAVY_WEIGHTED_PRESSURE_PLATE) {

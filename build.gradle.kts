@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "dev.cgs.mc.charity"
-version = "1.0.0-SNAPSHOT"
+version = "2.0.0-SNAPSHOT"
 description = "for the kids"
 
 java {
@@ -27,16 +27,16 @@ repositories {
     maven(url = "https://repo.codemc.org/repository/maven-public/")
     maven (url = "https://maven.maxhenkel.de/repository/public")
     maven(url = "https://mvn.0110.be/releases")
-    maven("https://repo.fancyinnovations.com/releases")
+    // maven("https://repo.fancyinnovations.com/releases")
 }
 
 dependencies {
   paperweight.paperDevBundle("1.21.6-R0.1-SNAPSHOT")
-  compileOnly("dev.jorel:commandapi-bukkit-core:10.0.1")
+  compileOnly("dev.jorel:commandapi-bukkit-core:12.1.0")
   implementation("io.papermc.paper:paper-api:1.21.6-R0.1-SNAPSHOT")
-  compileOnly("de.maxhenkel.voicechat:voicechat-api:2.5.27")
-  compileOnly("de.oliver:FancyNpcs:2.5.2")
-  compileOnly("de.oliver:FancyHolograms:2.5.0")
+  compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.25")
+  // compileOnly("de.oliver:FancyNpcs:2.5.2")
+  // compileOnly("de.oliver:FancyHolograms:2.5.0")
   implementation("com.google.code.gson:gson:2.13.1")
 }
 
@@ -51,10 +51,10 @@ tasks {
   }
   runServer {
     downloadPlugins {
-      modrinth("simple-voice-chat", "bukkit-2.5.31")
-      modrinth("commandapi", "y9GBj0qQ")
-      modrinth("fancynpcs", "Zn5HipO2")
-      modrinth("fancyholograms", "rcRhfWYd")
+      modrinth("simple-voice-chat", "bukkit-2.6.27")
+      modrinth("commandapi", "Niu5FiSP")
+      // modrinth("fancynpcs", "Zn5HipO2")
+      // modrinth("fancyholograms", "rcRhfWYd")
     }
   }
 }

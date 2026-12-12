@@ -1,9 +1,9 @@
 package dev.cgs.mc.charity.teams;
 
-import de.oliver.fancynpcs.api.FancyNpcsPlugin;
-import de.oliver.fancynpcs.api.Npc;
-import de.oliver.fancynpcs.api.NpcData;
-import de.oliver.fancynpcs.api.events.NpcsLoadedEvent;
+// import de.oliver.fancynpcs.api.FancyNpcsPlugin;
+// import de.oliver.fancynpcs.api.Npc;
+// import de.oliver.fancynpcs.api.NpcData;
+// import de.oliver.fancynpcs.api.events.NpcsLoadedEvent;
 import dev.cgs.mc.charity.CharityMain;
 import io.papermc.paper.event.player.AsyncChatEvent;
 
@@ -63,10 +63,10 @@ public class Teams implements Listener, ForwardingAudience {
                     .build()
         );
     }
-    
+
   private Teams() {
     teams = new ArrayList<>();
-    teams.add(new Team(Team.Leader.JAKE));
+    // teams.add(new Team(Team.Leader.JAKE));
     teams.add(new Team(Team.Leader.BADCOP));
 
     CharityMain plugin = JavaPlugin.getPlugin(CharityMain.class);
@@ -90,12 +90,12 @@ public class Teams implements Listener, ForwardingAudience {
     return this.teams.stream().flatMap(team -> team.getOnlinePlayers().stream()).toList();
   }
 
-  public void updateRecruiters() {
-    Team a = this.teams.get(0);
-    Team b = this.teams.get(1);
-    a.updateRecruiter(a.getPlayers().size() <= b.getPlayers().size());
-    b.updateRecruiter(b.getPlayers().size() <= a.getPlayers().size());
-  }
+  // public void updateRecruiters() {
+  //   Team a = this.teams.get(0);
+  //   Team b = this.teams.get(1);
+  //   a.updateRecruiter(a.getPlayers().size() <= b.getPlayers().size());
+  //   b.updateRecruiter(b.getPlayers().size() <= a.getPlayers().size());
+  // }
 
   public void saveData() {
     if (dataFile == null)
@@ -143,10 +143,10 @@ public class Teams implements Listener, ForwardingAudience {
     plugin.getServer().getPluginManager().registerEvents(instance, plugin);
   }
 
-  @EventHandler
-  public void onNpcLoad(NpcsLoadedEvent event) {
-    instance.updateRecruiters();
-  }
+  // @EventHandler
+  // public void onNpcLoad(NpcsLoadedEvent event) {
+  //   instance.updateRecruiters();
+  // }
 
   // public void createNPCs() {
   //   CharityMain plugin = JavaPlugin.getPlugin(CharityMain.class);
@@ -171,13 +171,11 @@ public class Teams implements Listener, ForwardingAudience {
   public void onLogin(PlayerJoinEvent event) {
     var joiningPlayer = event.getPlayer();
     var team = fromPlayer(joiningPlayer);
-    if (team != null) {
-      team.onLogin(joiningPlayer);
-    } else {
-      World world = Bukkit.getServer().getWorld("team_selection");
-      joiningPlayer.teleportAsync(world.getSpawnLocation());
-      joiningPlayer.setGameMode(GameMode.ADVENTURE);
+    if (team == null) {
+      team = Teams.get().fromLeader(Team.Leader.BADCOP);
+      team.assign(joiningPlayer);
     }
+    team.onLogin(joiningPlayer);
   }
 
   @EventHandler

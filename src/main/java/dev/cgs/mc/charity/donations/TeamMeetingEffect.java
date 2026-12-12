@@ -32,9 +32,9 @@ public class TeamMeetingEffect extends DonationEffect {
   @Override
   public void start(CharityMain plugin) {
     Team a = Teams.get().fromLeader(Team.Leader.BADCOP);
-    Team b = Teams.get().fromLeader(Team.Leader.JAKE);
+    // Team b = Teams.get().fromLeader(Team.Leader.JAKE);
 
     meeting(a);
-    meeting(b);
+    // meeting(b);
   }
 }

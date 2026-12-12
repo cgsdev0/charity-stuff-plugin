@@ -2,14 +2,12 @@ package dev.cgs.mc.charity;
 
 import de.maxhenkel.voicechat.api.BukkitVoicechatService;
 import dev.cgs.mc.charity.donations.*;
-import dev.cgs.mc.charity.objectives.*;
+// import dev.cgs.mc.charity.objectives.*;
 import dev.cgs.mc.charity.teams.Team;
 import dev.cgs.mc.charity.teams.Teams;
 import dev.jorel.commandapi.CommandAPICommand;
 import dev.jorel.commandapi.CommandPermission;
-import dev.jorel.commandapi.arguments.MultiLiteralArgument;
-import dev.jorel.commandapi.arguments.OfflinePlayerArgument;
-import dev.jorel.commandapi.arguments.PlayerArgument;
+import dev.jorel.commandapi.arguments.*;
 import java.util.stream.Stream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -38,7 +36,7 @@ public final class CharityMain extends JavaPlugin {
   public void onDisable() {
     Teams.onDisable();
     Donations.onDisable();
-    Objectives.onDisable();
+    // Objectives.onDisable();
 
     if (voicechatPlugin != null) {
       getServer().getServicesManager().unregister(voicechatPlugin);
@@ -57,9 +55,26 @@ public final class CharityMain extends JavaPlugin {
       hub.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
       hub.setGameRule(GameRule.DO_INSOMNIA, false);
       hub.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+      hub.setGameRule(GameRule.DO_FIRE_TICK, false);
       hub.setSpawnFlags(false, false);
       hub.setTime(6000);
       // hub.getBlockAt(0, 98, 0).setType(Material.BEDROCK);
+    }
+
+    creator = new WorldCreator("backrooms");
+    creator.generator(new VoidChunkGenerator());
+    creator.environment(World.Environment.NORMAL);
+    World backrooms = creator.createWorld();
+    if (backrooms != null) {
+      backrooms.setPVP(false);
+      backrooms.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+      backrooms.setGameRule(GameRule.DO_INSOMNIA, false);
+      backrooms.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+      hub.setGameRule(GameRule.DO_FIRE_TICK, false);
+      backrooms.setSpawnFlags(false, false);
+      backrooms.setTime(6000);
+      backrooms.setSpawnLocation(new Location(backrooms, 0, 100, 0));
+      backrooms.getBlockAt(0, 98, 0).setType(Material.BEDROCK);
     }
 
     creator = new WorldCreator("parkour");
@@ -71,6 +86,7 @@ public final class CharityMain extends JavaPlugin {
       parkour.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
       parkour.setGameRule(GameRule.DO_INSOMNIA, false);
       parkour.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+      hub.setGameRule(GameRule.DO_FIRE_TICK, false);
       parkour.setSpawnFlags(false, false);
       parkour.setTime(6000);
       parkour.setSpawnLocation(0, 1, 0);
@@ -94,7 +110,7 @@ public final class CharityMain extends JavaPlugin {
 
     Teams.onEnable();
     Donations.onEnable();
-    Objectives.onEnable();
+    // Objectives.onEnable();
 
     for (World w : getServer().getWorlds()) {
       w.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
@@ -107,7 +123,7 @@ public final class CharityMain extends JavaPlugin {
 
     Donations.get().registerEffects(
       new HotPotatoEffect(),
-      new SwapEffect(),
+      // new SwapEffect(),
       new RotateEffect(),
       new ButterfingersEffect(),
       new AnvilRainEffect(),
@@ -115,7 +131,7 @@ public final class CharityMain extends JavaPlugin {
       new SweetToothEffect(),
       new SmiteEffect(),
       new MansBestFriendEffect(),
-      new WaterGunEffect(),
+      // new WaterGunEffect(),
       new OneHealthEffect(),
       new SharedHealthbarEffect(),
       new LookoutEffect(),
@@ -124,8 +140,9 @@ public final class CharityMain extends JavaPlugin {
       new SmallScaleEffect(),
       new TimeSlowEffect(),
       new ParkourEffect(),
+      new BackroomsEffect(),
       new LavaFloorEffect(),
-      new DrinksEffect(),
+      // new DrinksEffect(),
       new ShuffleEffect(),
       new TeamMeetingEffect(),
       new LaunchEffect(),
@@ -134,47 +151,47 @@ public final class CharityMain extends JavaPlugin {
       new BeeEffect()
     );
 
-    Objectives.get().registerObjectives(
-      new MineDiamondObjective(),
-      new EnchanterObjective(),
-      new ZombieDoctorObjective(),
-      new LocalBreweryObjective(),
-      new HeroOfVillageObjective(),
-      new CavesAndCliffsObjective(),
-      new HowDidWeGetHereObjective(),
-      new FreeTheEndObjective(),
-      new BeaconatorObjective(),
-      new TrialChamberObjective(),
-      new BuildHouseObjective(),
-      new BuildHeadquartersObjective(),
-      new BuildStableObjective(),
-      new BuildFarmObjective(),
-      new BuildMapWallObjective(),
-      new MaxEnchantObjective(),
-      new CatchFishObjective(),
-      new FullIronObjective(),
-      new FullDiamondObjective(),
-      new FullNetheriteObjective(),
-      new FishEnchantedObjective(),
-      new GlowberryObjective(),
-      new WitherObjective(),
-      new WardenObjective(),
-      new TridentObjective(),
-      new HeartOfTheSeaObjective(),
-      new FriendlyGestureObjective(),
-      new StayHydratedObjective(),
-      new UnderLockAndKeyObjective(),
-      new RevaultingObjective(),
-      new BullseyeObjective(),
-      new CraftingNewLookObjective(),
-      new SkyLimitObjective()
-    );
+    // Objectives.get().registerObjectives(
+    //   new MineDiamondObjective(),
+    //   new EnchanterObjective(),
+    //   new ZombieDoctorObjective(),
+    //   new LocalBreweryObjective(),
+    //   new HeroOfVillageObjective(),
+    //   new CavesAndCliffsObjective(),
+    //   new HowDidWeGetHereObjective(),
+    //   new FreeTheEndObjective(),
+    //   new BeaconatorObjective(),
+    //   new TrialChamberObjective(),
+    //   new BuildHouseObjective(),
+    //   new BuildHeadquartersObjective(),
+    //   new BuildStableObjective(),
+    //   new BuildFarmObjective(),
+    //   new BuildMapWallObjective(),
+    //   new MaxEnchantObjective(),
+    //   new CatchFishObjective(),
+    //   new FullIronObjective(),
+    //   new FullDiamondObjective(),
+    //   new FullNetheriteObjective(),
+    //   new FishEnchantedObjective(),
+    //   new GlowberryObjective(),
+    //   new WitherObjective(),
+    //   new WardenObjective(),
+    //   new TridentObjective(),
+    //   new HeartOfTheSeaObjective(),
+    //   new FriendlyGestureObjective(),
+    //   new StayHydratedObjective(),
+    //   new UnderLockAndKeyObjective(),
+    //   new RevaultingObjective(),
+    //   new BullseyeObjective(),
+    //   new CraftingNewLookObjective(),
+    //   new SkyLimitObjective()
+    // );
     // clang-format on
 
     // register commands for testing / damage control
     new CommandAPICommand("hub")
         .withPermission(CommandPermission.OP)
-        .withOptionalArguments(new PlayerArgument("player"))
+        .withOptionalArguments(new EntitySelectorArgument.OnePlayer("player"))
         .executes((sender, args) -> {
           Player player = (Player) args.get("player");
           if (player == null)
@@ -184,9 +201,21 @@ public final class CharityMain extends JavaPlugin {
         })
         .register();
 
+    new CommandAPICommand("backrooms")
+        .withPermission(CommandPermission.OP)
+        .withOptionalArguments(new EntitySelectorArgument.OnePlayer("player"))
+        .executes((sender, args) -> {
+          Player player = (Player) args.get("player");
+          if (player == null)
+            player = (Player) sender;
+          player.teleportAsync(backrooms.getSpawnLocation());
+          player.setGameMode(GameMode.ADVENTURE);
+        })
+        .register();
+
     new CommandAPICommand("parkour")
         .withPermission(CommandPermission.OP)
-        .withOptionalArguments(new PlayerArgument("player"))
+        .withOptionalArguments(new EntitySelectorArgument.OnePlayer("player"))
         .executes((sender, args) -> {
           Player player = (Player) args.get("player");
           if (player == null)
@@ -198,7 +227,7 @@ public final class CharityMain extends JavaPlugin {
 
     new CommandAPICommand("spawn")
         .withPermission(CommandPermission.OP)
-        .withOptionalArguments(new PlayerArgument("player"))
+        .withOptionalArguments(new EntitySelectorArgument.OnePlayer("player"))
         .executes((sender, args) -> {
           Player player = (Player) args.get("player");
           if (player == null)
@@ -235,22 +264,22 @@ public final class CharityMain extends JavaPlugin {
         })
         .register();
 
-    new CommandAPICommand("objective")
-        .withAliases("o")
-        .withPermission(CommandPermission.OP)
-        .withArguments(new MultiLiteralArgument(
-            "objective", Objectives.get().getKeys().toArray(String[] ::new)))
-        .withArguments(new PlayerArgument("player"))
-        .executes((sender, args) -> {
-          String objective = (String) args.get("objective");
-          Player player = (Player) args.get("player");
-          Teams.get().fromPlayer(player).unlock(objective, player);
-        })
-        .register();
+    // new CommandAPICommand("objective")
+    //     .withAliases("o")
+    //     .withPermission(CommandPermission.OP)
+    //     .withArguments(new MultiLiteralArgument(
+    //         "objective", Objectives.get().getKeys().toArray(String[] ::new)))
+    //     .withArguments(new PlayerArgument("player"))
+    //     .executes((sender, args) -> {
+    //       String objective = (String) args.get("objective");
+    //       Player player = (Player) args.get("player");
+    //       Teams.get().fromPlayer(player).unlock(objective, player);
+    //     })
+    //     .register();
 
     CommandAPICommand teamAssign =
         new CommandAPICommand("assign")
-            .withArguments(new OfflinePlayerArgument("player"))
+            .withArguments(new EntitySelectorArgument.OnePlayer("player"))
             .withArguments(
                 new MultiLiteralArgument("team", Teams.get().getKeys().toArray(String[] ::new)))
             .executes((sender, args) -> {

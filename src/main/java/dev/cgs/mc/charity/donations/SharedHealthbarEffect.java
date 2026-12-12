@@ -31,7 +31,7 @@ public class SharedHealthbarEffect extends DonationEffect implements Listener {
         Sound.sound(Key.key("entity.ender_dragon.growl"), Sound.Source.MASTER, 0.9f, 1.0f),
         Sound.Emitter.self());
     lock();
-    startForTeam(plugin, Teams.get().fromLeader(Team.Leader.JAKE));
+    // startForTeam(plugin, Teams.get().fromLeader(Team.Leader.JAKE));
     startForTeam(plugin, Teams.get().fromLeader(Team.Leader.BADCOP));
     Bukkit.getScheduler().runTaskLater(plugin, () -> {
       states.clear();
@@ -86,7 +86,8 @@ public class SharedHealthbarEffect extends DonationEffect implements Listener {
     team.getOnlinePlayers().forEach(p -> {
       if (p.equals(player))
         return;
-      p.setHealth(expected);
+      var maxHealth = p.getMaxHealth();
+      p.setHealth(Math.max(Math.min(expected, maxHealth), 0.0));
     });
     state.locked = false;
   }
