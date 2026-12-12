@@ -162,8 +162,11 @@ async function twitchLoop() {
     await queryTwitch();
     const payload = {
       type: "streams",
-      data: Object.values(twitchCache)
+      online: Object.values(twitchCache)
         .filter((o) => o.live)
+        .map(({ live, ...rest }) => rest),
+      offline: Object.values(twitchCache)
+        .filter((o) => !o.live)
         .map(({ live, ...rest }) => rest),
     };
     const newJson = JSON.stringify(payload);
