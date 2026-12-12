@@ -41,7 +41,7 @@ public class TimeSlowEffect extends DonationEffect {
         plugin.getServer().getOnlinePlayers().forEach(player -> {
           float ratio = (20f - rate) / 19f;
           float pitch = 1f - ratio * 0.4f;
-          VoicePlugin.setPitchScale(player.getUniqueId(), pitch);
+          VoicePlugin.trySetPitchScale(player.getUniqueId(), pitch);
         });
         tick++;
       }

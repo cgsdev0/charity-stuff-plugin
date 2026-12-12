@@ -72,6 +72,7 @@ public class ParkourEffect extends DonationEffect implements Listener {
       org.bukkit.scoreboard.Team team = scoreboard.getTeam(TEAM_NAME);
       if (team == null) {
           team = scoreboard.registerNewTeam(TEAM_NAME);
+          team.setColor(org.bukkit.ChatColor.WHITE);
           team.setOption(org.bukkit.scoreboard.Team.Option.COLLISION_RULE, org.bukkit.scoreboard.Team.OptionStatus.NEVER);
       }
       team.addEntity(player);

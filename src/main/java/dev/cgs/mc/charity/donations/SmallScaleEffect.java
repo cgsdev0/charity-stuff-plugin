@@ -23,7 +23,7 @@ public class SmallScaleEffect extends DonationEffect implements Listener {
 
   public void updatePlayerAttrs(Player player, double growth) {
     double pitch = 1.0 - (growth - 1.0) / minSize * 0.35;
-    VoicePlugin.setPitchScale(player.getUniqueId(), pitch);
+    VoicePlugin.trySetPitchScale(player.getUniqueId(), pitch);
     var a = (Attributable) player;
     a.getAttribute(Attribute.SCALE).setBaseValue(growth);
   }

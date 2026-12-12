@@ -57,7 +57,7 @@ public final class CharityMain extends JavaPlugin {
       hub.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
       hub.setGameRule(GameRule.DO_FIRE_TICK, false);
       hub.setSpawnFlags(false, false);
-      hub.setTime(6000);
+      hub.setTime(18000);
       // hub.getBlockAt(0, 98, 0).setType(Material.BEDROCK);
     }
 
@@ -142,13 +142,16 @@ public final class CharityMain extends JavaPlugin {
       new ParkourEffect(),
       new BackroomsEffect(),
       new LavaFloorEffect(),
+      new MandatoryFestiveEffect(),
       // new DrinksEffect(),
       new ShuffleEffect(),
       new TeamMeetingEffect(),
       new LaunchEffect(),
       new MidasEffect(),
       new SmeltEffect(),
-      new BeeEffect()
+      new BeeEffect(),
+      new SlimeRainEffect(),
+      new NaughtyNiceEffect()
     );
 
     // Objectives.get().registerObjectives(

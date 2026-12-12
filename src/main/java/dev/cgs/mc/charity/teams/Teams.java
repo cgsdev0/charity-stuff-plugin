@@ -41,28 +41,28 @@ public class Teams implements Listener, ForwardingAudience {
 
   private List<Team> teams;
 
-    @EventHandler
-    public void onChat(AsyncChatEvent event) {
-        Player player = event.getPlayer();
-        org.bukkit.scoreboard.Team team = player.getScoreboard().getEntryTeam(player.getName());
+    // @EventHandler
+    // public void onChat(AsyncChatEvent event) {
+    //     Player player = event.getPlayer();
+    //     org.bukkit.scoreboard.Team team = player.getScoreboard().getEntryTeam(player.getName());
 
-        Component name;
-        if (team != null) {
-            TextColor color = team.color(); // returns Adventure NamedTextColor
-            name = Component.text(player.getName(), color);
-        } else {
-            name = Component.text(player.getName());
-        }
+    //     Component name;
+    //     if (team != null) {
+    //         TextColor color = team.color(); // returns Adventure NamedTextColor
+    //         name = Component.text(player.getName(), color);
+    //     } else {
+    //         name = Component.text(player.getName());
+    //     }
 
-        Component message = event.message();
-        event.renderer((source, sourceDisplayName, msg, audience) ->
-                Component.text()
-                    .append(name)
-                    .append(Component.text(": "))
-                    .append(message)
-                    .build()
-        );
-    }
+    //     Component message = event.message();
+    //     event.renderer((source, sourceDisplayName, msg, audience) ->
+    //             Component.text()
+    //                 .append(name)
+    //                 .append(Component.text(": "))
+    //                 .append(message)
+    //                 .build()
+    //     );
+    // }
 
   private Teams() {
     teams = new ArrayList<>();

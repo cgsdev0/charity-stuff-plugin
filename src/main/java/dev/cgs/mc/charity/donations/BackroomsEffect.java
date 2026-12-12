@@ -34,6 +34,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scoreboard.Scoreboard;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.util.Vector;
 
 @DonationEffect.Meta(key = "backrooms", name = "Backrooms", tier = Tier.TIER_3, mutex="parkour")
@@ -84,6 +85,7 @@ public class BackroomsEffect extends DonationEffect implements Listener {
       org.bukkit.scoreboard.Team team = scoreboard.getTeam(TEAM_NAME);
       if (team == null) {
           team = scoreboard.registerNewTeam(TEAM_NAME);
+          team.setColor(org.bukkit.ChatColor.WHITE);
           team.setOption(org.bukkit.scoreboard.Team.Option.COLLISION_RULE, org.bukkit.scoreboard.Team.OptionStatus.NEVER);
       }
       team.addEntity(player);
@@ -167,6 +169,12 @@ public class BackroomsEffect extends DonationEffect implements Listener {
     player.give(potion);
   }
 
+  @EventHandler
+  public void onRespawn(PlayerRespawnEvent ev) {
+    if (!active) return;
+    var backrooms = Bukkit.getWorld("backrooms");
+    ev.setRespawnLocation(randomSpawn(backrooms));
+  }
   @EventHandler
   public void onPressure(PlayerInteractEvent ev) {
     if (!active)

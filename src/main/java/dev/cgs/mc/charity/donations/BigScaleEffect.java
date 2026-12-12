@@ -30,7 +30,7 @@ public class BigScaleEffect extends DonationEffect implements Listener {
     double jumpModifier = 0.42 * (1.0 + growth);
     double safeFallModifier = 3.0 * (1.0 + growth);
     double speedModifier = 0.1 * (1.0 + growth);
-    VoicePlugin.setPitchScale(player.getUniqueId(), pitch);
+    VoicePlugin.trySetPitchScale(player.getUniqueId(), pitch);
     var a = (Attributable) player;
     a.getAttribute(Attribute.SCALE).setBaseValue(growth * maxSize + 1.0);
     a.getAttribute(Attribute.STEP_HEIGHT).setBaseValue(stepModifier);
