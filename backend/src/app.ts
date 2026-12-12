@@ -33,6 +33,7 @@ const fastify = Fastify({
 // });
 //
 fastify.get('/api/streams', async (request, reply) => {
+  reply.header('Access-Control-Allow-Origin', '*');
   return twitchJson;
 })
 

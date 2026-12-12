@@ -1,37 +1,38 @@
 import "./App.css";
-import { useWebsocket } from "./useWebsocket";
-import { PrimeReactProvider } from "primereact/api";
 import "primeicons/primeicons.css";
-import { TeamHeader } from "./components/TeamHeader.tsx";
-import { GoalsList } from "./components/GoalsList.tsx";
-import { ScoreGauge } from "./components/ScoreGauge.tsx";
-import { TwitchIcons } from "./components/TwitchIcons.tsx";
 
+import { useStore, type Stream } from "./store.ts";
+
+export function TwitchIcons() {
+  const { online, offline } = useStore();
+  return online.length ? (
+    <footer>
+      Live Now
+      <div>
+        {online.map((stream) => (
+          <Streamer key={stream.user_id} stream={stream} />
+        ))}
+      </div>
+    </footer>
+  ) : null;
+}
+
+function Streamer(props: { stream: Stream }) {
+  return (
+    <a target="_blank" href={`https://twitch.tv/${props.stream.user_login}`}>
+      <div className="twitch-avatar">
+        <img src={props.stream.profile_image_url} alt={props.stream.display_name} />
+      </div>
+    </a>
+  );
+}
 function App() {
-  useWebsocket("production");
 
   return (
     <>
-      <PrimeReactProvider>
-        <div className="background">
-          <div className="jake"></div>
-          <div className="badcop"></div>
+        <div>
+        <TwitchIcons />
         </div>
-        <div className="main">
-          <header>
-            <TeamHeader teamName="JAKE" alignment="flex-start" />
-            <ScoreGauge />
-            <TeamHeader teamName="BADCOP" alignment="flex-end" />
-          </header>
-          <div className="goals">
-            <section>
-              <GoalsList teamName="JAKE" />
-              <GoalsList teamName="BADCOP" />
-            </section>
-          </div>
-          <TwitchIcons />
-        </div>
-      </PrimeReactProvider>
     </>
   );
 }
