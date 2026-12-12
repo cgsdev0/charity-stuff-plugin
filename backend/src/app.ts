@@ -150,7 +150,7 @@ const queryTwitch = async (retry_count = 3) => {
         user_login: result.login,
         display_name: result.display_name,
         profile_image_url: result.profile_image_url,
-        live: live.includes(user_login),
+        live: live.includes(result.login),
       };
     });
   }
