@@ -144,6 +144,7 @@ const queryTwitch = async (retry_count = 3) => {
     const userStr2 = uncached.map((user: string) => `id=${user}`).join("&");
     const resp2 = await fetch(`https://api.twitch.tv/helix/users?${userStr2}`, { headers: { Authorization: `Bearer ${twitch_token}`, "Client-Id": id } });
     const results = await resp2.json();
+    console.log(results);
     results.data.forEach((result: any) => {
       twitchCache[result.id] = {
         user_id: result.id,
