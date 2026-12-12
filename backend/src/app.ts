@@ -135,8 +135,8 @@ const queryTwitch = async (retry_count = 3) => {
     twitchCache[key].live = false;
   });
   const live = data.data.map(({ user_id }) => user_id);
-  const uncached = live.filter((user: string) => !twitchCache.hasOwnProperty(user));
-  const cached = live.filter((user: string) => twitchCache.hasOwnProperty(user));
+  const uncached = users.filter((user: string) => !twitchCache.hasOwnProperty(user));
+  const cached = users.filter((user: string) => twitchCache.hasOwnProperty(user));
   cached.forEach((key: string) => {
     twitchCache[key].live = true;
   });
