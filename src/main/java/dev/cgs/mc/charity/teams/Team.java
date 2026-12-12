@@ -83,6 +83,7 @@ public class Team implements ConfigurationSerializable, ForwardingAudience {
   public Map<String, Object> serialize() {
     Map<String, Object> data = new HashMap<String, Object>();
     data.put("leader", leader.toString());
+    data.put("started", started);
     data.put("players", players.stream().map(player -> player.getUniqueId().toString()).toList());
     // data.put("score", score);
     // List<Map<String, Object>> serializedObjectives = new ArrayList<>();
@@ -100,6 +101,7 @@ public class Team implements ConfigurationSerializable, ForwardingAudience {
   public Team(Map<String, Object> data) {
     Scoreboard scoreboard = Bukkit.getScoreboardManager().getMainScoreboard();
     String teamName = (String) data.get("leader");
+    this.started = (boolean) data.get("started");
     this.bukkitTeam = scoreboard.getTeam(teamName);
     if (this.bukkitTeam == null) {
       this.bukkitTeam = scoreboard.registerNewTeam(teamName);
@@ -203,6 +205,7 @@ public class Team implements ConfigurationSerializable, ForwardingAudience {
   // private Map<ObjectiveKey, UnlockMeta> objectives;
   private Leader leader;
   private int score;
+  private boolean started = false;
 
   public Team(Leader leader) {
     this.leader = leader;
@@ -365,15 +368,26 @@ public class Team implements ConfigurationSerializable, ForwardingAudience {
     onlinePlayers.add(player);
     bukkitTeam.addPlayer(player);
     String worldName = player.getLocation().getWorld().getName();
-    // TODO: this should not happen once we are started
-    Location l = Bukkit.getServer().getWorld("team_selection").getSpawnLocation();
-    player.teleportAsync(l);
-    player.setGameMode(GameMode.ADVENTURE);
-    // if (worldName.equals("team_selection")) {
-    //   Location l = Bukkit.getServer().getWorld("world").getSpawnLocation();
-    //   player.teleport(l);
-    //   player.setGameMode(GameMode.SURVIVAL);
-    // }
+    if (!started) {
+      Location l = Bukkit.getServer().getWorld("team_selection").getSpawnLocation();
+      player.teleportAsync(l);
+      player.setGameMode(GameMode.ADVENTURE);
+    } else if (worldName.equals("team_selection")) {
+      Location l = Bukkit.getServer().getWorld("world").getSpawnLocation();
+      player.teleport(l);
+      player.setGameMode(GameMode.SURVIVAL);
+    }
+  }
+
+  public void start() {
+    this.started = true;
+
+    getOnlinePlayers().forEach(player -> {
+      Location l = Bukkit.getServer().getWorld("world").getSpawnLocation();
+      player.teleport(l);
+      player.setGameMode(GameMode.SURVIVAL);
+    });
+    Teams.get().saveData();
   }
 
   public void onQuit(Player player) {

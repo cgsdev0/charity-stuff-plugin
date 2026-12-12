@@ -280,6 +280,15 @@ public final class CharityMain extends JavaPlugin {
     //     })
     //     .register();
 
+    CommandAPICommand teamStart =
+        new CommandAPICommand("start")
+            .withArguments(
+                new MultiLiteralArgument("team", Teams.get().getKeys().toArray(String[] ::new)))
+            .executes((sender, args) -> {
+              String teamName = (String) args.get("team");
+              Team team = Teams.get().fromLeader(Team.Leader.valueOf(teamName));
+              team.start();
+            });
     CommandAPICommand teamAssign =
         new CommandAPICommand("assign")
             .withArguments(new EntitySelectorArgument.OnePlayer("player"))
@@ -303,6 +312,7 @@ public final class CharityMain extends JavaPlugin {
         .withAliases("t")
         .withPermission(CommandPermission.OP)
         .withSubcommand(teamAssign)
+        .withSubcommand(teamStart)
         .register();
   }
 }
