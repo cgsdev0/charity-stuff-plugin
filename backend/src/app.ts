@@ -32,7 +32,7 @@ const fastify = Fastify({
 //   });
 // });
 //
-fastify.get('/streams', async (request, reply) => {
+fastify.get('/api/streams', async (request, reply) => {
   return twitchJson;
 })
 
