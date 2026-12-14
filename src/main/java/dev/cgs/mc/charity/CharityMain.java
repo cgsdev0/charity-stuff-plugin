@@ -136,7 +136,7 @@ public final class CharityMain extends JavaPlugin {
       new SharedHealthbarEffect(),
       new LookoutEffect(),
       new ALilToTheLeftEffect(),
-      new BigScaleEffect(),
+      // new BigScaleEffect(),
       new SmallScaleEffect(),
       new TimeSlowEffect(),
       new ParkourEffect(),

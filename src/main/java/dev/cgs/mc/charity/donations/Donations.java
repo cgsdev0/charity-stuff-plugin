@@ -243,10 +243,6 @@ public class Donations {
           .append(Component.text("!").color(NamedTextColor.WHITE));
     }
 
-    public static final String tier1 = "569de385-9825-47c8-910f-19dfd2cee6e6";
-    public static final String tier2 = "2c89bd2f-b272-4637-a373-8b8e80bc0b4f";
-    public static final String tier3 = "5da39e18-7005-493d-8bba-6032a1944615";
-
     public DonationEffect.Tier tier;
     public boolean synthetic = false;
 
@@ -258,13 +254,6 @@ public class Donations {
           tier = DonationEffect.Tier.TIER_2;
         }
         if (amt >= 100.0) {
-          tier = DonationEffect.Tier.TIER_3;
-        }
-      } else {
-        if (tier2.equals(data.reward_id)) {
-          tier = DonationEffect.Tier.TIER_2;
-        }
-        if (tier3.equals(data.reward_id)) {
           tier = DonationEffect.Tier.TIER_3;
         }
       }
@@ -311,11 +300,16 @@ public class Donations {
           continue;
         }
         System.out.println("Received: " + line);
-        TiltifyEvent event = new Gson().fromJson(line, TiltifyEvent.class);
-        event.calculateTier();
-        CharityMain plugin = JavaPlugin.getPlugin(CharityMain.class);
-        Bukkit.getScheduler().runTask(plugin, task -> { this.queue(event); });
-        System.out.println("Parsed: " + new Gson().toJson(event));
+        TiltifyEvent event;
+        try {
+          event = new Gson().fromJson(line, TiltifyEvent.class);
+          event.calculateTier();
+          CharityMain plugin = JavaPlugin.getPlugin(CharityMain.class);
+          Bukkit.getScheduler().runTask(plugin, task -> { this.queue(event); });
+          System.out.println("Parsed: " + new Gson().toJson(event));
+        } catch(Exception e) {
+          continue;
+        }
       }
     } catch (IOException e) {
       e.printStackTrace();

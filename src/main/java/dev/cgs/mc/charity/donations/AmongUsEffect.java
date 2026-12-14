@@ -55,7 +55,6 @@ public class AmongUsEffect extends DonationEffect implements Listener {
     lock();
     id++;
     startForTeam(Team.Leader.BADCOP, plugin);
-    startForTeam(Team.Leader.JAKE, plugin);
   }
 
   public void startForTeam(Team.Leader leader, CharityMain plugin) {

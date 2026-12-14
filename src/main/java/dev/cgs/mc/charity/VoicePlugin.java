@@ -89,6 +89,7 @@ public class VoicePlugin implements VoicechatPlugin, Listener {
   }
 
   public static void trySetPitchScale(UUID who, double scale) {
+    // COMMENT OUT TO PREVENT CRASH
     VoiceChangerState v = state.get(who);
     if (v == null) {
       if (Math.abs(1.0 - scale) < 0.02) return;
